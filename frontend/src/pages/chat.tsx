@@ -53,7 +53,7 @@ function ChatPage() {
       const welcomeMessage: Message = {
         id: 'welcome',
         role: 'assistant',
-        content: `Hello ${user?.name || 'there'}! 👋\n\nI'm your AI assistant powered by Azure OpenAI. I'm here to help you with:\n\n- 🌐 **Cloud Computing** - Azure, AWS, cloud architecture\n- 📊 **Data Engineering** - Databases, pipelines, analytics\n- 🤖 **AI & Machine Learning** - Models, training, deployment\n\nFeel free to ask me anything!`,
+        content: `Hello ${user?.name || 'there'}! 👋\n\nI'm your Armely Insights assistant. I'm here to help you with:\n\n- 🌐 **Cloud Computing** - Azure, AWS, cloud architecture\n- 📊 **Data Engineering** - Databases, pipelines, analytics\n- 🤖 **AI & Machine Learning** - Models, training, deployment\n\nFeel free to ask me anything!`,
         timestamp: new Date(),
       };
       setMessages([welcomeMessage]);
@@ -122,7 +122,7 @@ function ChatPage() {
     const welcomeMessage: Message = {
       id: 'welcome',
       role: 'assistant',
-      content: `Hello ${user?.name || 'there'}! 👋\n\nI'm your AI assistant powered by Azure OpenAI. Ready to help you learn!`,
+      content: `Hello ${user?.name || 'there'}! 👋\n\nI'm your Armely Insights assistant. Ready to help you learn!`,
       timestamp: new Date(),
     };
     setMessages([welcomeMessage]);
@@ -153,7 +153,7 @@ function ChatPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-armely-navy">AI Chat Assistant</h3>
-                  <p className="text-xs text-gray-500">Powered by Azure OpenAI GPT-4</p>
+                  <p className="text-xs text-gray-500">Armely Insights</p>
                 </div>
               </div>
               <button
