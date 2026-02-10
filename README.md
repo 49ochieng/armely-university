@@ -44,6 +44,19 @@ Armely University is a comprehensive demo platform showcasing the integration of
 
 > ⚠️ **Demo Mode**: This platform uses simplified authentication for demonstration purposes only.
 
+## 🔐 Security Features
+
+The platform includes enterprise-grade security:
+
+- ✅ **Password Hashing** - bcrypt with 12 salt rounds
+- ✅ **Rate Limiting** - Protection against brute force attacks
+- ✅ **Session Management** - Secure session tracking with refresh tokens
+- ✅ **JWT Security** - Secure token generation and validation
+- ✅ **Security Headers** - Helmet.js for HTTP security
+- ✅ **Input Validation** - Comprehensive request validation
+
+For detailed security documentation, see [SECURITY.md](./SECURITY.md).
+
 ## Tech Stack
 
 ### Frontend
