@@ -44,11 +44,11 @@ module.exports = {
     instrumentationKey: process.env.APPINSIGHTS_INSTRUMENTATIONKEY,
   },
 
-  // Demo Credentials (hardcoded for demo)
+  // Demo Credentials (hashed passwords for security)
   demoUsers: {
     learner: {
       username: 'learner',
-      password: 'demo123',
+      passwordHash: '$2b$12$OjOg0GuxRVWrOpl/zRC/WOlksFt9TcR2u22onXpRjfGN7DcOSMmwe',
       role: 'learner',
       name: 'Demo Learner',
       email: 'learner@armely.demo',
@@ -56,7 +56,7 @@ module.exports = {
     },
     instructor: {
       username: 'instructor',
-      password: 'demo123',
+      passwordHash: '$2b$12$fxKw2xlnPNXTZEdDdm1kzeBVHJb6OuDZh7RFR7CHNtoiYefdrNnb.',
       role: 'instructor',
       name: 'Dr. Demo Instructor',
       email: 'instructor@armely.demo',
@@ -64,7 +64,7 @@ module.exports = {
     },
     admin: {
       username: 'admin',
-      password: 'demo123',
+      passwordHash: '$2b$12$1PHABCbS2naLttg7IXdAgOG3sljLVWTyLuVzDCegHSLYgWQUcetI2',
       role: 'admin',
       name: 'Platform Admin',
       email: 'admin@armely.demo',
