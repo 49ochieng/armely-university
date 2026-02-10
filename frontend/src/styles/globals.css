@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased;
+  }
+  
+  ::selection {
+    @apply bg-armely-blue text-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 
+           bg-armely-blue text-white font-semibold rounded-lg
+           transition-all duration-200 
+           hover:bg-armely-blue-dark hover:shadow-lg hover:shadow-armely-blue/25
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-white text-armely-blue font-semibold rounded-lg
+           border-2 border-armely-blue
+           transition-all duration-200
+           hover:bg-armely-blue hover:text-white
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2
+           text-gray-600 font-medium rounded-lg
+           transition-all duration-200
+           hover:bg-gray-100 hover:text-armely-blue
+           active:scale-[0.98];
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100
+           transition-all duration-200
+           hover:shadow-md hover:border-gray-200;
+  }
+  
+  .card-interactive {
+    @apply card cursor-pointer
+           hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .input {
+    @apply w-full px-4 py-3 rounded-lg
+           border border-gray-200
+           text-gray-900 placeholder-gray-400
+           transition-all duration-200
+           focus:outline-none focus:border-armely-blue focus:ring-2 focus:ring-armely-blue/20;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-armely-blue via-armely-blue-light to-cloud-primary
+           bg-clip-text text-transparent;
+  }
+  
+  .demo-badge {
+    @apply inline-flex items-center px-2 py-1 rounded-full
+           text-xs font-medium bg-amber-100 text-amber-800
+           border border-amber-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg;
+  }
+  
+  .glass-dark {
+    @apply bg-armely-navy/80 backdrop-blur-lg;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Loading animation */
+.loading-dots::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+/* Markdown content styling */
+.prose-armely {
+  @apply prose prose-slate max-w-none
+         prose-headings:text-armely-navy prose-headings:font-display
+         prose-a:text-armely-blue prose-a:no-underline hover:prose-a:underline
+         prose-code:text-armely-blue prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded
+         prose-pre:bg-armely-navy prose-pre:text-gray-100;
+}
