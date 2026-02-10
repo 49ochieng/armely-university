@@ -9,10 +9,10 @@ interface LogoProps {
 
 export default function Logo({ size = 'md', variant = 'full', className = '' }: LogoProps) {
   const sizes = {
-    sm: { height: 32 },
-    md: { height: 40 },
-    lg: { height: 60 },
-    xl: { height: 80 },
+    sm: { height: 48 },
+    md: { height: 56 },
+    lg: { height: 72 },
+    xl: { height: 96 },
   };
 
   const { height } = sizes[size];
