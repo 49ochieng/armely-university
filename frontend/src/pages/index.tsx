@@ -88,7 +88,7 @@ export default function HomePage() {
         {/* Header */}
         <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-200/50">
           <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <Logo size="md" />
+            <Logo size="lg" />
             
             <div className="flex items-center gap-4">
               <span className="demo-badge">
@@ -110,7 +110,7 @@ export default function HomePage() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-armely-blue/10 text-armely-blue text-sm font-medium mb-8">
                 <Sparkles className="w-4 h-4" />
-                Powered by Azure AI
+                Armely Insights
               </div>
 
               {/* Headline */}
