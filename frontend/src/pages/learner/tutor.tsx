@@ -129,7 +129,7 @@ function AITutorPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-armely-navy">AI Tutor</h3>
-                  <p className="text-xs text-gray-500">Powered by Azure OpenAI</p>
+                  <p className="text-xs text-gray-500">Armely Insights</p>
                 </div>
               </div>
               {messages.length > 0 && (
