@@ -6,20 +6,43 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const config = require('./config');
 const telemetry = require('./telemetry');
+const { apiLimiter } = require('./middleware/rateLimiter');
 
 // Initialize telemetry
 telemetry.initialize();
 
 const app = express();
 
-// Middleware
-app.use(helmet());
+// Security middleware
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'"],
+      imgSrc: ["'self'", 'data:', 'https:'],
+    },
+  },
+  hsts: {
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true,
+  },
+}));
+
 app.use(cors({
   origin: config.frontendUrl,
   credentials: true,
 }));
+
 app.use(express.json({ limit: '10mb' }));
 app.use(morgan('combined'));
+
+// Apply rate limiting to all API routes
+app.use('/api', apiLimiter);
+
+// Disable X-Powered-By header
+app.disable('x-powered-by');
 
 // Health check
 app.get('/health', (req, res) => {
@@ -38,24 +61,10 @@ app.use('/api/progress', require('./api/progress'));
 app.use('/api/ai', require('./api/ai'));
 app.use('/api/admin', require('./api/admin'));
 
-// Demo info endpoint
-app.get('/api/demo-info', (req, res) => {
-  res.json({
-    platform: 'Armely University',
-    version: '1.0.0',
-    demoMode: true,
-    credentials: [
-      { role: 'Learner', username: 'learner', password: 'demo123' },
-      { role: 'Instructor', username: 'instructor', password: 'demo123' },
-      { role: 'Admin', username: 'admin', password: 'demo123' },
-    ],
-    features: {
-      cloud: true,
-      data: true,
-      ai: true,
-    },
-  });
-});
+// Security check: Warn if using default JWT secret
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'armely-demo-secret') {
+  console.warn('⚠️  WARNING: JWT_SECRET is not set or using default value. Set a secure secret in .env file!');
+}
 
 // 404 handler
 app.use((req, res) => {
