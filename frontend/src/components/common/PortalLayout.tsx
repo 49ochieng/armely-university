@@ -34,13 +34,14 @@ const navItems: Record<string, NavItem[]> = {
   learner: [
     { label: 'Dashboard', href: '/learner', icon: Home },
     { label: 'Courses', href: '/learner/courses', icon: BookOpen },
-    { label: 'AI Tutor', href: '/learner/tutor', icon: MessageSquare },
+    { label: 'AI Chat', href: '/chat', icon: MessageSquare },
     { label: 'Projects', href: '/learner/projects', icon: FileCheck },
     { label: 'Progress', href: '/learner/progress', icon: BarChart2 },
   ],
   instructor: [
     { label: 'Dashboard', href: '/instructor', icon: Home },
     { label: 'Courses', href: '/instructor/courses', icon: BookOpen },
+    { label: 'AI Chat', href: '/chat', icon: MessageSquare },
     { label: 'Learners', href: '/instructor/learners', icon: Users },
     { label: 'Projects', href: '/instructor/projects', icon: FileCheck },
     { label: 'AI Tools', href: '/instructor/ai-tools', icon: Sparkles },
@@ -48,6 +49,7 @@ const navItems: Record<string, NavItem[]> = {
   admin: [
     { label: 'Dashboard', href: '/admin', icon: Home },
     { label: 'Users', href: '/admin/users', icon: Users },
+    { label: 'AI Chat', href: '/chat', icon: MessageSquare },
     { label: 'Courses', href: '/admin/courses', icon: BookOpen },
     { label: 'AI Usage', href: '/admin/ai-usage', icon: Sparkles },
     { label: 'System', href: '/admin/system', icon: Settings },
